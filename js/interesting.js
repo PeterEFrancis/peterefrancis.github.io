@@ -446,6 +446,80 @@ class Eyes {
     }
 
 
+    drawScales() {
+        // Render once per layout so the texture stays still behind the blinking eyes.
+        const surface = document.createElement('canvas');
+        surface.width = this.canvas.width;
+        surface.height = this.canvas.height;
+        const ctx = surface.getContext('2d');
+        const {width, height} = surface;
+        const image = ctx.createImageData(width, height);
+        const relief = new Float32Array(width * height);
+        const step = 24;
+        const cols = Math.ceil(width / step) + 4;
+        const rows = Math.ceil(height / step) + 4;
+        const sites = Array.from({length: cols * rows}, (_, i) => ({
+            x: (i % cols - 2 + Math.random()) * step,
+            y: (Math.floor(i / cols) - 2 + Math.random()) * step
+        }));
+
+        // One site per grid square puts both nearest sites within two squares.
+        for (let y = 0; y < height; y++) {
+            const row = Math.floor(y / step) * cols;
+            for (let x = 0; x < width; x++) {
+                const start = row + Math.floor(x / step);
+                let first = Infinity, second = Infinity;
+                for (let i = start; i < start + 5 * cols; i += cols) {
+                    for (let j = i; j < i + 5; j++) {
+                        const site = sites[j];
+                        const d = (x - site.x) ** 2 + (y - site.y) ** 2;
+                        if (d < first) {
+                            second = first;
+                            first = d;
+                        } else if (d < second) {
+                            second = d;
+                        }
+                    }
+                }
+
+                // Round each scale up from its Voronoi edges toward its center.
+                const gap = Math.sqrt(second) - Math.sqrt(first);
+                relief[y * width + x] = (1 - Math.exp(-gap / 5)) * (1 - .35 * first / (step * step));
+            }
+        }
+
+        // Light the slopes from the upper left, matching the eyes.
+        for (let y = 0; y < height; y++) {
+            for (let x = 0; x < width; x++) {
+                const i = y * width + x;
+                const dx = relief[x < width - 1 ? i + 1 : i] - relief[x ? i - 1 : i];
+                const dy = relief[y < height - 1 ? i + width : i] - relief[y ? i - width : i];
+                const light = 16 * dx + 22 * dy;
+                const purple = 84 + 24 * relief[i] + light;
+                const offset = i * 4;
+                image.data[offset] = purple;
+                image.data[offset + 1] = 5 * relief[i] + .7 * light;
+                image.data[offset + 2] = purple + .25 * light;
+                image.data[offset + 3] = 255;
+            }
+        }
+        ctx.putImageData(image, 0, 0);
+
+        // The eyes stay in place, so their shadows can be drawn once with the scales.
+        ctx.fillStyle = "#330033";
+        ctx.shadowColor = "rgba(16, 0, 24, .38)";
+        for (const {x, y, radius} of this.eyes) {
+            const reach = 1 + radius * .1;
+            ctx.shadowOffsetX = reach * .75;
+            ctx.shadowOffsetY = reach;
+            ctx.shadowBlur = reach * 1.6;
+            ctx.beginPath();
+            ctx.arc(x, y, radius + 2, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        return surface;
+    }
+
     start() {
     	this.eyes = [];
     	for (let i = 0; i < this.numEyes; i++) {
@@ -473,8 +547,28 @@ class Eyes {
     				min_radius = radius;
     			}
     		}
-    		this.eyes[i].radius = min_radius;
+            const eye = this.eyes[i];
+            eye.radius = min_radius;
+            const {x, y, radius: r} = eye;
+            // A shared light from the upper left, with a little reflected purple at the rim.
+            const sphere = () => this.ctx.createRadialGradient(
+                x - .34 * r, y - .4 * r, 0, x - .08 * r, y - .1 * r, 1.13 * r
+            );
+            eye.shade = sphere();
+            eye.shade.addColorStop(0, "#ffffff");
+            eye.shade.addColorStop(.33, "#f5f7ff");
+            eye.shade.addColorStop(.62, "#d6daef");
+            eye.shade.addColorStop(.82, "#a3a3c5");
+            eye.shade.addColorStop(.96, "#77688f");
+            eye.shade.addColorStop(1, "#9680ae");
+            eye.lidShade = sphere();
+            eye.lidShade.addColorStop(0, "#c778be");
+            eye.lidShade.addColorStop(.32, "#9b4496");
+            eye.lidShade.addColorStop(.65, "#692068");
+            eye.lidShade.addColorStop(.95, "#340c40");
+            eye.lidShade.addColorStop(1, "#52164f");
     	}
+        this.scales = this.drawScales();
 
         const t = this;
 
@@ -523,37 +617,45 @@ class Eyes {
     		this.blink_eye(this.eyes[Math.floor(Math.random() * this.numEyes)]);
     	}
 
-    	this.ctx.fillStyle = "#660066";
-    	this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+        this.ctx.drawImage(this.scales, 0, 0);
 
-    	this.ctx.strokeStyle = "black";
-    	for (let i = 0; i < this.numEyes; i++) {
-    		// white part
-    		this.ctx.fillStyle = "#f0f4ff";
+        for (const eye of this.eyes) {
+            const {x, y, radius: r} = eye;
+            this.ctx.fillStyle = eye.shade;
     		this.ctx.strokeStyle = "#330033";
     		this.ctx.lineWidth = 5;
     		this.ctx.beginPath();
-    		this.ctx.arc(this.eyes[i].x, this.eyes[i].y, this.eyes[i].radius, 0 , Math.PI * 2);
+            this.ctx.arc(x, y, r, 0, Math.PI * 2);
     		this.ctx.stroke();
     		this.ctx.fill();
 
     		// pupil
-    		this.ctx.fillStyle = "black";
+            const offset = logistic(eye.dist) * r / 3;
+            const px = x + offset * Math.cos(eye.dir);
+            const py = y - offset * Math.sin(eye.dir);
+            this.ctx.fillStyle = "#090817";
+            this.ctx.beginPath();
+            this.ctx.arc(px, py, r / 3, 0, Math.PI * 2);
+            this.ctx.fill();
+
+            this.ctx.fillStyle = "rgba(255, 255, 255, .88)";
     		this.ctx.beginPath();
-    		this.ctx.arc(this.eyes[i].x + (logistic(this.eyes[i].dist) * this.eyes[i].radius / 3) * Math.cos(this.eyes[i].dir),
-    		        this.eyes[i].y - (logistic(this.eyes[i].dist) * this.eyes[i].radius / 3) * Math.sin(this.eyes[i].dir),
-    		        this.eyes[i].radius / 3, 0 , Math.PI * 2);
+            this.ctx.arc(px - .1 * r, py - .12 * r, .075 * r, 0, Math.PI * 2);
     		this.ctx.fill();
 
     		// lid
-    		if (this.eyes[i].closed != 0) {
-    			this.ctx.fillStyle = "#330033";
-    			this.ctx.strokeStyle = "#330033";
+            if (eye.closed != 0) {
+                this.ctx.fillStyle = eye.lidShade;
     			this.ctx.beginPath();
-    			let angle = Math.asin(1 - this.eyes[i].closed * 2);
-    			this.ctx.arc(this.eyes[i].x, this.eyes[i].y, this.eyes[i].radius, Math.PI + angle, Math.PI * 2 - angle);
-    			this.ctx.fill();
+                const level = 2 * eye.closed - 1;
+                const angle = Math.asin(level);
+                const lidY = y + r * level;
+                this.ctx.arc(x, y, r, Math.PI - angle, Math.PI * 2 + angle);
     			this.ctx.stroke();
+                // Arch above the center, flatten at the equator, then curve into a U.
+                const bow = r * level * (1 - Math.abs(level));
+                this.ctx.quadraticCurveTo(x, lidY + 2 * bow, x - r * Math.cos(angle), lidY);
+                this.ctx.fill();
     		}
 
     	}

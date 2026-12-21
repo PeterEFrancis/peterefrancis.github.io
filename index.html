@@ -45,9 +45,9 @@
     <link rel="icon" type="image/png" sizes="96x96" href="img/icon_files/favicon-96x96.png">
     <link rel="icon" type="image/png" sizes="16x16" href="img/icon_files/favicon-16x16.png">
     <link rel="manifest" href="img/icon_files/manifest.json">
-    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileColor" content="#080f18">
     <meta name="msapplication-TileImage" content="img/icon_files/ms-icon-144x144.png">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#080f18">
 
     <!-- Preload Fira Sans (Regular & Bold) -->
     <link rel="preload" href="fonts/Fira_Sans/FiraSans-Regular.ttf" as="font" type="font/ttf" crossorigin="anonymous">
@@ -56,22 +56,21 @@
     <!-- Preload Fira Code -->
     <link rel="preload" href="fonts/Fira_Code/FiraCode-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin="anonymous">
 
-    <script src="js/interesting.js"></script>
+    <script src="js/interesting.js?v=11"></script>
 
 
     <style>
 
         :root {
-          --page-bg: #f7f9fb;
-          --panel-bg: #ffffff;
-          --ink: #20252d;
-          --muted-ink: #4f5c68;
-          --link: #155f8f;
-          --link-hover: #0b3f62;
-          --line: #dfe7ed;
-          --soft-shadow: 0 10px 26px rgba(28, 43, 54, 0.12);
-          --hero-name: #e3e6e8;
-          --hero-accent: #acd8e6;
+          color-scheme: dark;
+          --page-bg: #080f18;
+          --panel-bg: #101d2a;
+          --ink: #e3ebf1;
+          --muted-ink: #a8bac9;
+          --link: #8acdf7;
+          --link-hover: #b3f4eb;
+          --line: #263949;
+          --hero-accent: #8fe2d9;
         }
 
         body {
@@ -86,6 +85,13 @@
             src: url('fonts/Fira_Sans/FiraSans-Regular.ttf') format('truetype');
             font-weight: normal;
             font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Fira Sans';
+            src: url('fonts/Fira_Sans/FiraSans-Medium.ttf') format('truetype');
+            font-weight: 500;
             font-display: swap;
         }
 
@@ -149,25 +155,91 @@
           transform: translateY(0);
         }
 
-        #top-name {
-          color: var(--hero-name);
-          font-size: clamp(2.2rem, 7vw, 5em);
-          line-height: 1.15;
+        .intro {
+          width: min(100% - 3rem, 56rem);
+          margin-inline: auto;
         }
 
-        #top-text {
-          display: inline-block;
-          margin-top: clamp(48px, 12vw, 120px);
+        .masthead {
+          display: grid;
+          grid-template-columns: 60% 40%;
+          justify-content: space-between;
+          padding-top: clamp(1.5rem, 4vw, 3.5rem);
+          border-bottom: 1px solid var(--line);
         }
 
-        #top-description {
-          color: var(--hero-accent);
-          font-size: clamp(1.25rem, 4vw, 2em);
+        .masthead h1 {
+          align-self: end;
+          margin: 0;
+          color: #f4f7f7;
+          font-size: min(8.2vw, 4.875rem);
+          font-weight: 500;
+          line-height: 1.05;
+          letter-spacing: -.03em;
+        }
+
+        .masthead p {
+          margin: 1.25rem 0 2rem;
+          font-size: clamp(1.125rem, 2.3vw, 1.375rem);
+          color: #bccdd9;
+          text-wrap: pretty;
         }
 
         #face {
-          height: clamp(260px, 55vw, 400px) !important;
-          padding-right: clamp(0px, 4vw, 50px);
+          grid-column: 2;
+          grid-row: 1 / 3;
+          align-self: end;
+          position: relative;
+          width: 100%;
+          aspect-ratio: 16 / 15;
+          overflow: hidden;
+          /* Round just the outer shoulders where the photo ends. */
+          mask: linear-gradient(black 0 0) top / 100% 84% no-repeat,
+                radial-gradient(ellipse 50% 26% at 50% 104%, black 100%, transparent 100%);
+          -webkit-user-select: none;
+          user-select: none;
+          pointer-events: none;
+        }
+
+        /* Keep the original portrait above the wider sweater crop. */
+        #face::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: url("img/peter-francis-wide.webp") center top / 140% auto no-repeat;
+          clip-path: inset(65% 0 0);
+        }
+
+        #face img {
+          position: absolute;
+          top: -3.6%;
+          left: 12.2%;
+          width: 76%;
+          height: auto;
+          mask-image: linear-gradient(black 57%, transparent 62%);
+        }
+
+        @media (max-width: 700px) {
+          .masthead {
+            grid-template-columns: 50% 50%;
+            border: 0;
+          }
+
+          .masthead h1 {
+            align-self: center;
+            font-size: 11.5vw;
+          }
+
+          #face {
+            grid-row: 1;
+          }
+
+          .masthead p {
+            grid-column: 1 / -1;
+            border-top: 1px solid var(--line);
+            margin: 0;
+            padding-top: 1.5rem;
+          }
         }
 
         .interesting-canvas {
@@ -180,11 +252,34 @@
           overflow: hidden;
         }
 
+        .murmuration-preview {
+          /* Keep the simulation's gesture hint and settings button below the crop. */
+          height: calc(100% + 64px);
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          .murmuration-link {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: flex-end;
+            background: linear-gradient(transparent 75%, rgba(0, 0, 0, 0.7));
+          }
+
+          .murmuration-link, .murmuration-link:hover {
+            color: white;
+          }
+
+          .murmuration-link:focus-visible {
+            outline-offset: -3px;
+          }
+        }
+
         .card {
           background-color: var(--panel-bg);
           border: 1px solid var(--line);
           border-radius: 0.375rem;
-          box-shadow: 0 4px 14px rgba(28, 43, 54, 0.05);
+          box-shadow: 0 4px 14px rgba(0, 0, 0, .15);
         }
 
         .card-body {
@@ -207,17 +302,15 @@
           margin: 0.18rem 0;
         }
 
-        .about-card {
-          background-color: var(--panel-bg);
-          border: 1px solid var(--line);
-          border-radius: 0.375rem;
-          box-shadow: var(--soft-shadow);
-          padding: clamp(1.25rem, 4vw, 2rem);
-          text-align: left;
+        .note {
+          margin-top: clamp(1.25rem, 4vw, 2.5rem);
+          font-size: clamp(1rem, 1.9vw, 1.125rem);
+          line-height: 1.65;
         }
 
-        .about-card p {
-          line-height: 1.6;
+        .note > a {
+          display: inline-block;
+          text-wrap: balance;
         }
 
         #signature {
@@ -225,8 +318,16 @@
           max-width: 100%;
         }
 
+        #signature, #fern, .footer-logo {
+          filter: invert(92%);
+        }
+
+        .noteflight-logo {
+          filter: invert(1) hue-rotate(180deg);
+        }
+
         .site-footer {
-          background-color: #edf2f5;
+          background-color: #060c13;
           border-top: 1px solid var(--line);
           color: var(--muted-ink);
           padding: 3rem 0 1.25rem;
@@ -248,11 +349,6 @@
           font-size: clamp(1.45rem, 3vw, 2rem);
           line-height: 1.1;
           margin: 0;
-        }
-
-        .footer-tagline {
-          color: var(--muted-ink);
-          margin: 0.35rem 0 0;
         }
 
         .footer-heading {
@@ -331,124 +427,24 @@
 
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
-    <!-- top face and name -->
-    <header class="container-fluid py-5" style="background-color: black; user-select:none">
-      <div class="row py-5">
-        <div class="col-md-12 text-center">
-          <canvas class="" id="face" style="background-color: black; height: 400px;" width="498" height="1081" role="img" aria-label="Animated pixel portrait of Peter E. Francis"></canvas>
-          <script>
-            function rand_int(min, max) {
-              return min + Math.floor(Math.random() * (max - min));
-            }
-
-            const facectx = document.getElementById('face').getContext('2d');
-            const M = 100000;
-            function pixelate_face() {
-              $.ajax({
-                url: 'img/face-data.csv',
-                success: function(data) {
-                  let matrix = data.split('\n').map(row=>JSON.parse('[' + row + ']'));
-                  let i = 0;
-                  const w = matrix[0].length;
-                  const h = matrix.length;
-                  if (window.prefersReducedMotion) {
-                    facectx.clearRect(0, 0, facectx.canvas.width, facectx.canvas.height);
-                    for (let y = 0; y < h; y += 2) {
-                      for (let x = 0; x < w; x += 2) {
-                        let alpha = matrix[y][x];
-                        if (alpha > 0.08) {
-                          facectx.fillStyle = 'rgba(255,255,255,' + alpha + ')';
-                          facectx.fillRect(x, y, 2, 2);
-                        }
-                      }
-                    }
-                    return;
-                  }
-                  let intervalID = setInterval(function() {
-                    let x = rand_int(1, w);
-                    let y = rand_int(1, h);
-                    let max = 12 * (M - i) / M;
-                    if (Math.random() < matrix[y][x]) {
-                      facectx.fillStyle = 'rgba(255,255,255,' + matrix[y][x] + ')';
-                      facectx.fillRect(x, y, Math.random() * max, Math.random() * max);
-                    }
-                    if (i % 1000 == 0) {
-                      facectx.fillStyle = 'rgba(0,0,0,0.002)';
-                      facectx.fillRect(0, 0, 1081, 1081);
-                    }
-                    if (i == M) {
-                      clearInterval(intervalID);
-                    }
-                    i++;
-                  }, 1);
-                }
-              });
-            }
-          </script>
-          <span id="top-text" class="align-top">
-            <h1 id="top-name" class="code">_&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h1>
-            <p id="top-description" class="lead code">&nbsp;</p>
-          </span>
-          <script>
-            function load_name() {
-              let text = 'Peter E. Francis';
-              const top_name = document.getElementById('top-name');
-              if (window.prefersReducedMotion) {
-                top_name.textContent = text;
-                document.getElementById('top-description').textContent = 'Programmer + Mathematician';
-                return;
-              }
-              let blinks = 0;
-              let char_index = 0;
-              setTimeout(function() {
-                const name_text_function_id = setInterval(function() {
-                  top_name.innerHTML = text.slice(0, char_index + 1)
-                  if (char_index < text.length - 1) {
-                    top_name.innerHTML += "_" +
-                      "&nbsp;".repeat(text.length - 2 - char_index);
-                  } else if (char_index == text.index - 2) {
-                    top_name.innerHTML += "_";
-                  }
-                  // console.log(top_name.innerHTML);
-                  char_index += 1;
-                  if (char_index == text.length) {
-                    clearInterval(name_text_function_id);
-                    setTimeout(function() {
-                      document.getElementById('top-description').innerHTML = 'Programmer + Mathematician';
-                      
-                    }, 500);
-                  }
-                }, 200);  
-              }, 500);
-            }
-          </script>
-        </div>
+    <main id="main-content">
+    <header class="intro masthead">
+      <h1>Peter E. Francis</h1>
+      <p>I am a proud math nerd, programmer, and someone who likes adding third phrases to written lists out of love for the Oxford comma.</p>
+      <div id="face">
+        <img src="img/peter-francis-cutout.webp" width="1024" height="1536" alt="Black-and-white portrait of Peter E. Francis" fetchpriority="high">
       </div>
     </header>
 
-
-    <main id="main-content">
-    <!-- About -->
-    <section class="container my-5" aria-labelledby="about-heading" style="display: block">
+    <section class="intro note" aria-labelledby="about-heading">
       <h2 class="visually-hidden" id="about-heading">About</h2>
-      <div  class="row justify-items-center">
-        <div class="col-md-8 mx-auto">
-          <div class="about-card">
-            <p class="san-serif">I am a proud math nerd, programmer, and someone who likes adding third phrases to written lists out of love for the Oxford comma.</p>
-            <p class="san-serif">I graduated as valedictorian from Gettysburg College in the spring of 2021 with a BA in mathematics, and am now a PhD student of <a href="https://evitanestoridi.github.io/" target="_blank" rel="noopener noreferrer">Evita Nestoridi</a> at Stony Brook University writing a thesis on separation distance limit profiles of Markov chains.</p>
-            <p class="san-serif">When I'm not proving things, I enjoy eliminating projects from my mile-long to-do list. These can include math or CS research, programming web tools, composing music, developing games, weaving and spinning, or writing philosophy and fiction. Of course, not every idea results in a masterpiece, but this website includes the things I am most proud of.</p>
-            <a class="san-serif" href="#contact">If you are interested in working together, please contact me!</a>
-            <br>
-            <canvas id="signature" width="1000" height="500" role="img" aria-label="Peter E. Francis signature"></canvas>
-            <script  src="js/signature.js"></script>
-          </div>
-          <br>
-        </div>
-      </div>
-
-
+      <p class="san-serif">I graduated as valedictorian from Gettysburg College in the spring of 2021 with a BA in mathematics, and am now a PhD student of <a href="https://evitanestoridi.github.io/" target="_blank" rel="noopener noreferrer">Evita Nestoridi</a> at Stony Brook University writing a thesis on separation distance limit profiles of Markov chains.</p>
+      <p class="san-serif">I have a particular fondness for textiles and the fiber arts. Fabric is everywhere, and I think it's important to feel connected to the things we use every day. For me, one of the best ways to build that connection is to make things with my own hands. That's a big part of why I love spinning yarn, knitting, weaving, and sewing. One of the hazards of being both a weaver and a programmer is that I sometimes sit down to work on a weaving draft and end up working on a weaving draft editor.</p>
+      <a class="san-serif" href="#contact">If you are interested in working together, please contact me!</a>
+      <br>
+      <canvas id="signature" width="1000" height="500" role="img" aria-label="Peter E. Francis signature"></canvas>
+      <script  src="js/signature.js"></script>
     </section>
-
 
     <!-- content -->
     <section class="container my-5" aria-labelledby="projects-heading">
@@ -549,16 +545,6 @@
           </div>
         </div>
 
-        <!-- Network -->
-        <div class="col-md-6 col-lg-4 my-2">
-          <div class="card">
-            <canvas class="interesting-canvas decorative-canvas" id="network-canvas" height="400" aria-hidden="true"></canvas>
-            <script>
-              let network = new Network(document.getElementById('network-canvas'));
-            </script>
-          </div>
-        </div>
-
          <!-- Publications -->
         <div class="col-md-6 col-lg-4 my-2">
           <div class="card">
@@ -591,12 +577,12 @@
           </div>
         </div>
 
-        <!-- Stars -->
+        <!-- Network -->
         <div class="col-md-6 col-lg-4 my-2">
           <div class="card">
-            <canvas class="interesting-canvas decorative-canvas" id="star-canvas" height="400" aria-hidden="true"></canvas>
+            <canvas class="interesting-canvas decorative-canvas" id="network-canvas" height="400" aria-hidden="true"></canvas>
             <script>
-              let stars = new Stars(document.getElementById('star-canvas'));
+              let network = new Network(document.getElementById('network-canvas'));
             </script>
           </div>
         </div>
@@ -606,13 +592,51 @@
           <div class="card">
             <div class="card-body">
               <h2 class=" card-title code">Music</h2>
-              <img src="https://v.fastcdn.co/u/6025a85e/22890931-0-logo-footer.png" class="card-img-top img-fluid p-4" alt="Noteflight">
+              <img src="https://v.fastcdn.co/u/6025a85e/22890931-0-logo-footer.png" class="card-img-top img-fluid p-4 noteflight-logo" alt="Noteflight">
               <a href="https://www.noteflight.com/profile/6acb9234764e55820bb80b4df66052d70a07105a#/marketplace" target="_blank" class="sansSerif title_link" rel="noopener noreferrer">Compositions and Arrangements</a>
             </div>
           </div>
         </div>
 
 
+
+        <!-- Fun & Games -->
+        <div class="col-md-6 col-lg-4 my-2">
+          <div class="card">
+            <div class="card-body">
+              <h2 class=" card-title code">Fun &amp; Games</h2>
+              <ul>
+                <li>
+                  <a href="/autostereogram-generator" target="_blank" class="sansSerif title_link">Autostereogram Generator</a>
+                </li>
+                <li>
+                  <a href="https://sedario.pef.app" class="sansSerif title_link" target="_blank" rel="noopener noreferrer">Sedario</a><br>
+                </li>
+                <li>
+                  <a href="/canvas-games" class="sansSerif title_link" target="_blank">Canvas Games</a><br>
+                </li>
+                <li>
+                  <a href="https://online-poker.pef.app/" target="_blank" class="sansSerif title_link" rel="noopener noreferrer">Online Texas Hold 'em</a>
+                </li>
+                <li>
+                  <a href="https://bingo.pef.app" target="_blank" class="sansSerif title_link" rel="noopener noreferrer">Bingo Caller</a>
+                </li>
+                <li>
+                  <a href="https://quadegories.pef.app" target="_blank" class="sansSerif title_link" rel="noopener noreferrer">Play Quadegories!&trade;</a>
+                </li>
+                <li>
+                  <a href="https://boards.pef.app" target="_blank" class="sansSerif title_link" rel="noopener noreferrer">RPG Boards</a>
+                </li>
+                <li>
+                  <a href="https://dreamscape.pef.app" target="_blank" class="sansSerif title_link" rel="noopener noreferrer">Dreamscape</a>
+                </li>
+                <li>
+                  <a href="/sentence-sleuth" target="_blank" class="sansSerif title_link" rel="noopener noreferrer">Sentence Sleuth</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
 
         <!-- Photography -->
         <div class="col-md-6 col-lg-4 my-2">
@@ -661,51 +685,13 @@
       <div class= "row my-2" data-masonry='{"percentPosition": true }'>
       -->
 
-        <!-- Eyes -->
+        <!-- Stars -->
         <div class="col-md-6 col-lg-4 my-2">
           <div class="card">
-            <canvas class="interesting-canvas decorative-canvas" id="eye-canvas" height="400" aria-hidden="true"></canvas>
+            <canvas class="interesting-canvas decorative-canvas" id="star-canvas" height="400" aria-hidden="true"></canvas>
             <script>
-              let eyes = new Eyes(document.getElementById('eye-canvas'));
+              let stars = new Stars(document.getElementById('star-canvas'));
             </script>
-          </div>
-        </div>
-
-        <!-- Fun & Games -->
-        <div class="col-md-6 col-lg-4 my-2">
-          <div class="card">
-            <div class="card-body">
-              <h2 class=" card-title code">Fun &amp; Games</h2>
-              <ul>
-                <li>
-                  <a href="/autostereogram-generator" target="_blank" class="sansSerif title_link">Autostereogram Generator</a>
-                </li>
-                <li>
-                  <a href="https://sedario.pef.app" class="sansSerif title_link" target="_blank" rel="noopener noreferrer">Sedario</a><br>
-                </li>
-                <li>
-                  <a href="/canvas-games" class="sansSerif title_link" target="_blank">Canvas Games</a><br>
-                </li>
-                <li>
-                  <a href="https://online-poker.pef.app/" target="_blank" class="sansSerif title_link" rel="noopener noreferrer">Online Texas Hold 'em</a>
-                </li>
-                <li>
-                  <a href="https://bingo.pef.app" target="_blank" class="sansSerif title_link" rel="noopener noreferrer">Bingo Caller</a>
-                </li>
-                <li>
-                  <a href="https://quadegories.pef.app" target="_blank" class="sansSerif title_link" rel="noopener noreferrer">Play Quadegories!&trade;</a>
-                </li>
-                <li>
-                  <a href="https://boards.pef.app" target="_blank" class="sansSerif title_link" rel="noopener noreferrer">RPG Boards</a>
-                </li>
-                <li>
-                  <a href="https://dreamscape.pef.app" target="_blank" class="sansSerif title_link" rel="noopener noreferrer">Dreamscape</a>
-                </li>
-                <li>
-                  <a href="/sentence-sleuth" target="_blank" class="sansSerif title_link" rel="noopener noreferrer">Sentence Sleuth</a>
-                </li>
-              </ul>
-            </div>
           </div>
         </div>
 
@@ -752,12 +738,6 @@
           </div>
         </div>
 
-        <!-- Fern -->
-        <div class="col-md-6 col-lg-4 my-2 text-center">
-          <canvas id="fern" class="decorative-canvas" height="1000" width="1000" style="width:80%; user-select:none;" aria-hidden="true"></canvas>
-          <script src="js/fern.js"></script>
-        </div>
-
         <!-- Web Apps -->
         <div class="col-md-6 col-lg-4 my-2">
           <div class="card">
@@ -770,6 +750,35 @@
             </ul>
             </div>
           </div>
+        </div>
+
+        <!-- Murmuration -->
+        <div class="col-md-6 col-lg-4 my-2">
+          <div class="card">
+            <div class="interesting-canvas decorative-canvas">
+              <iframe class="murmuration-preview w-100 pe-none" src="https://peterefrancis.com/murmuration/"
+                      title="Murmuration preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+            </div>
+            <a class="murmuration-link card-body code" href="https://peterefrancis.com/murmuration/" target="_blank" rel="noopener noreferrer">
+              Murmuration<span aria-hidden="true">&nbsp;↗</span><span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Eyes -->
+        <div class="col-md-6 col-lg-4 my-2">
+          <div class="card">
+            <canvas class="interesting-canvas decorative-canvas" id="eye-canvas" height="400" aria-hidden="true"></canvas>
+            <script>
+              let eyes = new Eyes(document.getElementById('eye-canvas'));
+            </script>
+          </div>
+        </div>
+
+        <!-- Fern -->
+        <div class="col-md-6 col-lg-4 my-2 text-center">
+          <canvas id="fern" class="decorative-canvas" height="1000" width="1000" style="width:80%; user-select:none;" aria-hidden="true"></canvas>
+          <script src="js/fern.js"></script>
         </div>
 
       </div>
@@ -786,7 +795,6 @@
               <img src="img/logo.svg" class="footer-logo" alt="" aria-hidden="true">
               <div>
                 <h2 class="footer-name code">Peter E. Francis</h2>
-                <p class="footer-tagline">Programmer + Mathematician</p>
               </div>
             </div>
           </div>
@@ -843,8 +851,6 @@
   </body>
   <script>
     window.onload = function() {
-      pixelate_face();
-      load_name();
       signature_viewtest();
       if (!window.prefersReducedMotion) {
         start_fern();
