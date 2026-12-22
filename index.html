@@ -186,7 +186,7 @@
         }
 
         .masthead h1 {
-          align-self: end;
+          align-self: center;
           margin: 0;
           color: #f4f7f7;
           font-size: min(8.2vw, 4.875rem);
@@ -195,16 +195,8 @@
           letter-spacing: -.03em;
         }
 
-        .masthead p {
-          margin: 1.25rem 0 2rem;
-          font-size: clamp(1.125rem, 2.3vw, 1.375rem);
-          color: #bccdd9;
-          text-wrap: pretty;
-        }
-
         #face {
           grid-column: 2;
-          grid-row: 1 / 3;
           align-self: end;
           width: 100%;
           height: auto;
@@ -216,23 +208,10 @@
         @media (max-width: 700px) {
           .masthead {
             grid-template-columns: 50% 50%;
-            border: 0;
           }
 
           .masthead h1 {
-            align-self: center;
             font-size: 11.5vw;
-          }
-
-          #face {
-            grid-row: 1;
-          }
-
-          .masthead p {
-            grid-column: 1 / -1;
-            border-top: 1px solid var(--line);
-            margin: 0;
-            padding-top: 1.5rem;
           }
         }
 
@@ -424,12 +403,12 @@
     <main id="main-content">
     <header class="intro masthead">
       <h1>Peter E. Francis</h1>
-      <p>I am a proud math nerd, programmer, and someone who likes adding third phrases to written lists out of love for the Oxford comma.</p>
       <img id="face" src="img/peter-francis.webp" width="720" height="675" alt="Black-and-white portrait of Peter E. Francis" fetchpriority="high">
     </header>
 
     <section class="intro note" aria-labelledby="about-heading">
       <h2 class="visually-hidden" id="about-heading">About</h2>
+      <p class="san-serif">I am a proud math nerd, programmer, and someone who likes adding third phrases to written lists out of love for the Oxford comma.</p>
       <p class="san-serif">I graduated as valedictorian from Gettysburg College in the spring of 2021 with a BA in mathematics, and am now a PhD student of <a href="https://evitanestoridi.github.io/" target="_blank" rel="noopener noreferrer">Evita Nestoridi</a> at Stony Brook University writing a thesis on separation distance limit profiles of Markov chains.</p>
       <p class="san-serif">I have a particular fondness for textiles and the fiber arts. Fabric is everywhere, and I think it's important to feel connected to the things we use every day. For me, one of the best ways to build that connection is to make things with my own hands. That's a big part of why I love spinning yarn, knitting, weaving, and sewing. One of the hazards of being both a weaver and a programmer is that I sometimes sit down to work on a weaving draft and end up working on a weaving draft editor.</p>
       <a class="san-serif" href="#contact">If you are interested in working together, please contact me!</a>
@@ -537,26 +516,35 @@
           </div>
         </div>
 
-         <!-- Publications -->
+         <!-- Math and CS Papers -->
         <div class="col-md-6 col-lg-4 my-2">
           <div class="card">
             <div class="card-body">
-              <h2 class=" card-title code">Publications</h2>
+              <h2 class=" card-title code">Math and CS Papers</h2>
               <ul>
                 <li>
-                  [2026] <a href="https://peterefrancis.com/math-docs/additive-combinatorics/The%20Maximum%20Size%20of%20a%20Weak%20%282,%201%29-Sum-Free%20Set%20in%20a%20Finite%20Abelian%20Group.pdf?v=4e28b98" target="_blank" class="sansSerif title_link" rel="noopener noreferrer"><em>The Maximum Size of a Weak <i class="math">(2,1)</i>-Sum-Free Set in a Finite Abelian Group</em></a> (preprint)
+                  [2026] <a href="https://peterefrancis.com/math-docs/lights-out-algebra/docs/the-mathematics-of-lights-out.pdf" target="_blank" class="sansSerif title_link" rel="noopener noreferrer"><em>Patterns, Inheritance, and Probability in Lights Out</em></a>
                 </li>
                 <li>
-                  [2026] <a href="https://arxiv.org/abs/2605.19084" target="_blank" class="sansSerif title_link" rel="noopener noreferrer"><em>Limit Profiles for Separation Distance</em></a> (preprint)
+                  [2026] <a href="https://peterefrancis.com/math-docs/additive-combinatorics/The%20Maximum%20Size%20of%20a%20Weak%20%282,%201%29-Sum-Free%20Set%20in%20a%20Finite%20Abelian%20Group.pdf?v=4e28b98" target="_blank" class="sansSerif title_link" rel="noopener noreferrer"><em>The Maximum Size of a Weak <i class="math">(2,1)</i>-Sum-Free Set in a Finite Abelian Group</em></a>
                 </li>
                 <li>
-                  [2026] <a href="https://arxiv.org/abs/2312.09368" target="_blank" class="sansSerif title_link" rel="noopener noreferrer"><em>Permutations from Random Walk</em></a> (preprint)
+                  [2026] <a href="https://arxiv.org/abs/2605.19084" target="_blank" class="sansSerif title_link" rel="noopener noreferrer"><em>Limit Profiles for Separation Distance</em></a>
+                </li>
+                <li>
+                  [2026] <a href="https://arxiv.org/abs/2312.09368" target="_blank" class="sansSerif title_link" rel="noopener noreferrer"><em>Permutations from Random Walk</em></a>
                 </li>
                 <li>
                   [2021] <a href="https://ojs.aaai.org/index.php/AAAI/article/view/17824" target="_blank" class="sansSerif title_link" rel="noopener noreferrer"><em>Opponent Hand Estimation in the Game of Gin Rummy</em></a> (Proceedings of the AAAI Conference on Artificial Intelligence, Vol. 35 No. 17)
                 </li>
                 <li>
                   [2021] <a href="pdf/Secrets%20and%20Quantifiers.pdf" target="_blank" class="sansSerif title_link"><em>Secrets and Quantifiers</em></a> (Math Horizons, MAA)
+                </li>
+                <li>
+                  [2021] <a href="https://ifs-fractals.pef.app/math" target="_blank" class="sansSerif title_link" rel="noopener noreferrer"><em>The Beautiful Mathematics of IFS Fractals</em></a>
+                </li>
+                <li>
+                  [2021] <a href="/schottky-groups" target="_blank" class="sansSerif title_link"><em>The Beauty of Schottky Groups</em></a>
                 </li>
               </ul>
             </div>
@@ -678,26 +666,6 @@
             <script>
               let stars = new Stars(document.getElementById('star-canvas'));
             </script>
-          </div>
-        </div>
-
-        <!-- Technical Writing -->
-        <div class="col-md-6 col-lg-4 my-2">
-          <div class="card">
-            <div class="card-body">
-              <h2 class=" card-title code">Technical Writing</h2>
-              <ul>
-                <li>
-                  [2021] <a href="https://ifs-fractals.pef.app/math" target="_blank" class="sanserif title_link" rel="noopener noreferrer"><em>The Beautiful Mathematics of IFS Fractals</em></a>
-                </li>
-                <li>
-                  [2021] <a href="/schottky-groups" target="_blank" class="sanserif title_link"><em>The Beauty of Schottky Groups</em></a>
-                </li>
-                <li>
-                  [2020] <a href="https://peterefrancis.com/lights-out-algebra/paper.pdf" target="_blank" class="sansSerif title_link" rel="noopener noreferrer"><em>Algebra in the Game "Lights Out"</em></a>
-                </li>
-              </ul>
-            </div>
           </div>
         </div>
 
